@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17324d">
+<title>English Vocabulary Trainer – Ôn từ vựng</title>
+<style>
+:root{--navy:#17324d;--blue:#1769aa;--ink:#182b3a;--muted:#5b6d7a;--line:#d8e2e9;--pale:#eef5fa;--green:#16794b;--greenbg:#eaf7ef;--red:#b42318;--redbg:#fff0ee;--amber:#805500;--amberbg:#fff6df}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#edf4f9,#f9fbfc 60%,#e8f1f7);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:23px 16px}.wrap{width:min(940px,calc(100% - 30px));margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#bcd6e8}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.2;margin:6px 0}header p{margin:0;color:#d8e6ef}main{padding:25px 0 34px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3.5vw,28px);box-shadow:0 12px 34px #193b5510;margin-bottom:18px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}h2{font-size:1.2rem;margin:0}.muted{color:var(--muted);font-size:.92rem;margin:5px 0 0}
+.pill{display:inline-flex;background:var(--pale);color:var(--navy);border-radius:999px;padding:6px 12px;font-size:.9rem;font-weight:750}
+.card-stage{perspective:1000px;margin:18px 0}.flashcard{width:100%;min-height:220px;border:0;padding:0;background:transparent;cursor:pointer;color:inherit;text-align:inherit;perspective:1000px}
+.flashcard:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #efb94d;outline-offset:3px}
+.card-inner{position:relative;display:grid;min-height:220px;transform-style:preserve-3d;transition:transform .45s}.flashcard.flipped .card-inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;border:1px solid #cbdbe6;border-radius:16px;background:linear-gradient(145deg,#f8fbfe,#edf5fa);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;text-align:center}
+.face.back{transform:rotateY(180deg);background:linear-gradient(145deg,#eff9f3,#e5f4eb);border-color:#b7d9c5}
+.face small{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--muted)}.term{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:850;color:var(--navy);margin:10px 0}
+.meaning{font-size:clamp(1.35rem,4vw,1.9rem);font-weight:800;color:#17633f;margin:10px 0}.hint{font-size:.9rem;color:var(--muted);margin:0}
+.controls,.actions{display:flex;gap:9px;flex-wrap:wrap}button{font:inherit;font-weight:750;border-radius:10px;padding:10px 15px;cursor:pointer;border:1px solid transparent}
+.primary{background:var(--blue);color:white}.primary:hover{background:#10588f}.secondary{background:#edf2f6;color:var(--navy);border-color:var(--line)}.secondary:hover{background:#e2ebf1}
+.danger{background:white;color:var(--red);border-color:#e6bcb8}button:disabled{opacity:.5;cursor:not-allowed}.controls button{flex:1 1 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-weight:750;margin-bottom:6px}
+input[type=text]{width:100%;border:1px solid #bdccd7;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:white}
+input[type=text]:focus{border-color:var(--blue)}.form-row{margin:12px 0}
+.message{padding:12px 14px;border-radius:11px;background:var(--pale);border:1px solid var(--line);margin-top:12px}.message.good{background:var(--greenbg);border-color:#b4d9c2}.message.bad{background:var(--redbg);border-color:#efc0bb}.message.warn{background:var(--amberbg);border-color:#ead49b;color:#654500}
+.message strong{display:block;margin-bottom:3px}.message p{margin:0}.status{font-size:.9rem;color:var(--muted);margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 0 24px}.hidden{display:none!important}
+@media(max-width:650px){header{padding:19px 0}main{padding:17px 0 28px}.grid{grid-template-columns:1fr}.panel{border-radius:14px}.flashcard,.card-inner{min-height:205px}.controls button{flex:1 1 calc(50% - 9px)}}
+@media(prefers-reduced-motion:reduce){.card-inner{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Learning toolkit · English–Vietnamese</div><h1>English Vocabulary Trainer</h1><p>Ôn từ vựng giáo dục và công nghệ thông tin bằng thẻ ghi nhớ</p></div></header>
+<main class="wrap">
+<section class="panel" aria-labelledby="flashHeading">
+ <div class="section-head"><div><h2 id="flashHeading">1. Thẻ từ vựng</h2><p class="muted">Chọn thẻ hoặc nhấn Enter/Space để lật xem nghĩa.</p></div><span class="pill" id="cardCounter">Thẻ 1 / 8</span></div>
+ <div class="card-stage"><button type="button" class="flashcard" id="flashcard" aria-label="Lật thẻ từ vựng"><span class="card-inner">
+ <span class="face front"><small>English · Mặt trước</small><span class="term" id="term">evidence</span><span class="hint">Nhấn để xem nghĩa tiếng Việt</span></span>
+ <span class="face back"><small>Tiếng Việt · Mặt sau</small><span class="meaning" id="meaning">bằng chứng</span><span class="hint">Nhấn để quay lại mặt trước</span></span>
+ </span></button></div>
+ <div class="controls"><button type="button" class="secondary" id="prev">← Trước</button><button type="button" class="secondary" id="flip">Lật thẻ</button><button type="button" class="secondary" id="next">Sau →</button><button type="button" class="secondary" id="shuffle">Đảo thứ tự</button></div>
+</section>
+<div class="grid">
+<section class="panel" aria-labelledby="testHeading"><div class="section-head"><h2 id="testHeading">2. Kiểm tra nghĩa</h2><span class="pill">So khớp chính xác</span></div>
+<p class="muted">Nhập nghĩa tiếng Việt của từ đang hiển thị ở mặt trước.</p>
+<form id="testForm" novalidate><div class="form-row"><label for="answer">Nghĩa tiếng Việt</label><input id="answer" type="text" autocomplete="off" placeholder="Nhập nghĩa tiếng Việt..."></div>
+<div class="actions"><button class="primary" type="submit">Kiểm tra đáp án</button><button class="secondary" type="button" id="clearAnswer">Xóa ô nhập</button></div></form>
+<div id="testFeedback" class="message hidden" role="status" aria-live="polite"><strong id="testTitle"></strong><p id="testText"></p></div>
+<p class="status">Lưu ý: đây là so khớp chuỗi ký tự sau khi bỏ khoảng trắng đầu/cuối và không phân biệt hoa thường; ứng dụng không chấm ngữ pháp, từ đồng nghĩa hay chất lượng diễn đạt.</p></section>
+<section class="panel" aria-labelledby="addHeading"><div class="section-head"><h2 id="addHeading">3. Thêm thẻ mới</h2></div>
+<form id="addForm" novalidate><div class="form-row"><label for="newTerm">Từ / thuật ngữ tiếng Anh</label><input id="newTerm" type="text" maxlength="80" placeholder="Ví dụ: algorithm"></div>
+<div class="form-row"><label for="newMeaning">Nghĩa tiếng Việt</label><input id="newMeaning" type="text" maxlength="160" placeholder="Ví dụ: thuật toán"></div><button class="primary" type="submit">＋ Thêm thẻ</button></form>
+<div id="addFeedback" class="message hidden" role="status" aria-live="polite"></div><div class="status" id="storageStatus" aria-live="polite">Đang kiểm tra khả năng lưu trên thiết bị...</div></section>
+</div>
+<section class="panel"><div class="section-head"><div><h2>4. Quản lý bộ thẻ</h2><p class="muted">Dữ liệu chỉ lưu trên trình duyệt hiện tại nếu localStorage được hỗ trợ.</p></div></div>
+<div class="actions"><button type="button" class="secondary" id="restore">Khôi phục 8 thẻ mẫu</button><button type="button" class="danger" id="deleteData">Xóa dữ liệu đã lưu</button></div>
+<div id="manageFeedback" class="message hidden" role="status" aria-live="polite"></div></section>
+</main>
+<footer class="wrap">Ứng dụng minh họa phục vụ học tập.</footer>
+<script>
+"use strict";
+const STORAGE_KEY="english-vocabulary-trainer:v1:"+location.pathname;
+const samples=[
+{term:"evidence",meaning:"bằng chứng"},{term:"curriculum",meaning:"chương trình giảng dạy"},
+{term:"assessment",meaning:"đánh giá"},{term:"algorithm",meaning:"thuật toán"},
+{term:"database",meaning:"cơ sở dữ liệu"},{term:"cybersecurity",meaning:"an ninh mạng"},
+{term:"artificial intelligence",meaning:"trí tuệ nhân tạo"},{term:"digital literacy",meaning:"năng lực số"}
+];
+let cards=samples.map(x=>({...x})),order=cards.map((_,i)=>i),position=0,flipped=false,storageAvailable=false;
+const $=id=>document.getElementById(id);
+function showMessage(id,title,text,kind=""){const box=$(id);box.className="message"+(kind?" "+kind:"");box.replaceChildren();const strong=document.createElement("strong");strong.textContent=title;const p=document.createElement("p");p.textContent=text;box.append(strong,p);}
+function hideMessage(id){$(id).classList.add("hidden");}
+function currentCard(){return cards[order[position]];}
+function renderCard(){const c=currentCard();$("term").textContent=c.term;$("meaning").textContent=c.meaning;$("cardCounter").textContent=`Thẻ ${position+1} / ${order.length}`;$("flashcard").classList.toggle("flipped",flipped);$("flashcard").setAttribute("aria-label",flipped?`Thẻ ${c.term}, nghĩa ${c.meaning}. Nhấn để xem mặt trước.`:`Thẻ ${c.term}. Nhấn để xem nghĩa.`);$("answer").value="";hideMessage("testFeedback");}
+function flip(){flipped=!flipped;$("flashcard").classList.toggle("flipped",flipped);const c=currentCard();$("flashcard").setAttribute("aria-label",flipped?`Mặt sau: ${c.meaning}. Nhấn để xem mặt trước.`:`Mặt trước: ${c.term}. Nhấn để xem nghĩa.`);}
+function move(delta){position=(position+delta+order.length)%order.length;flipped=false;renderCard();}
+function shuffle(){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}position=0;flipped=false;renderCard();}
+function saveCards(){if(!storageAvailable)return false;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(cards));return true;}catch(e){storageAvailable=false;$("storageStatus").textContent="Cảnh báo: trình duyệt không cho phép lưu dữ liệu. Thẻ vẫn dùng được trong phiên hiện tại nhưng có thể mất khi tải lại.";showMessage("manageFeedback","Không lưu được dữ liệu","Bộ thẻ hiện tại vẫn hoạt động trong phiên này. Hãy kiểm tra cài đặt lưu trữ/quyền riêng tư của trình duyệt.","warn");return false;}}
+function initStorage(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw!==null){const parsed=JSON.parse(raw);if(Array.isArray(parsed)&&parsed.every(x=>x&&typeof x.term==="string"&&typeof x.meaning==="string"&&x.term.trim()&&x.meaning.trim())){if(parsed.length>0)cards=parsed.map(x=>({term:x.term,meaning:x.meaning}));else cards=samples.map(x=>({...x}));}else{cards=samples.map(x=>({...x}));showMessage("manageFeedback","Dữ liệu lưu không hợp lệ","Đã nạp bộ thẻ mẫu để tránh sử dụng dữ liệu lỗi.","warn");}}storageAvailable=true;$("storageStatus").textContent="Lưu trên thiết bị: sẵn sàng. Dữ liệu không tự đồng bộ sang thiết bị khác.";}catch(e){storageAvailable=false;$("storageStatus").textContent="Cảnh báo: không thể truy cập bộ nhớ trình duyệt. Thay đổi chỉ tồn tại trong phiên hiện tại.";showMessage("manageFeedback","Không truy cập được bộ nhớ","Ứng dụng vẫn hoạt động nhưng không thể đảm bảo dữ liệu còn sau khi tải lại trang.","warn");}order=cards.map((_,i)=>i);}
+$("flashcard").addEventListener("click",flip);$("flip").addEventListener("click",flip);$("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));$("shuffle").addEventListener("click",shuffle);
+$("testForm").addEventListener("submit",event=>{event.preventDefault();const input=$("answer").value.trim().toLocaleLowerCase("vi"),expected=currentCard().meaning.trim().toLocaleLowerCase("vi");if(!input){showMessage("testFeedback","Bạn chưa nhập đáp án","Vui lòng nhập nghĩa tiếng Việt trước khi kiểm tra.","bad");return;}if(input===expected)showMessage("testFeedback","Chính xác!","Nghĩa tiếng Việt: "+currentCard().meaning+". Kết quả đúng theo quy tắc so khớp chuỗi đã nêu.","good");else showMessage("testFeedback","Chưa chính xác","Đáp án tham khảo: "+currentCard().meaning+". Đây là so khớp chuỗi, không chấm ngôn ngữ.","bad");});
+$("clearAnswer").addEventListener("click",()=>{$("answer").value="";hideMessage("testFeedback");$("answer").focus();});
+$("addForm").addEventListener("submit",event=>{event.preventDefault();const term=$("newTerm").value.trim(),meaning=$("newMeaning").value.trim();if(!term||!meaning){showMessage("addFeedback","Không thể thêm thẻ","Cả từ tiếng Anh và nghĩa tiếng Việt đều phải được nhập, không được để trống.","bad");return;}if(cards.some(c=>c.term.toLocaleLowerCase("vi")===term.toLocaleLowerCase("vi"))){showMessage("addFeedback","Từ đã tồn tại","Bộ thẻ đã có thuật ngữ này. Hãy kiểm tra hoặc dùng một thuật ngữ khác.","bad");return;}cards.push({term,meaning});order.push(cards.length-1);position=order.length-1;flipped=false;const saved=saveCards();$("newTerm").value="";$("newMeaning").value="";renderCard();showMessage("addFeedback","Đã thêm thẻ",saved?"Thẻ mới đã được thêm và lưu trên thiết bị này.":"Thẻ mới đã được thêm trong phiên hiện tại; trình duyệt không lưu được dữ liệu.","good");});
+$("restore").addEventListener("click",()=>{cards=samples.map(x=>({...x}));order=cards.map((_,i)=>i);position=0;flipped=false;const saved=saveCards();renderCard();showMessage("manageFeedback","Đã khôi phục bộ thẻ mẫu",saved?"Đã thay bộ thẻ hiện tại bằng đúng 8 thẻ mẫu và lưu trên thiết bị.":"Đã khôi phục 8 thẻ mẫu trong phiên hiện tại; không lưu được vào trình duyệt.","good");});
+$("deleteData").addEventListener("click",()=>{try{localStorage.removeItem(STORAGE_KEY);storageAvailable=true;$("storageStatus").textContent="Dữ liệu lưu của ứng dụng đã được xóa. Bộ thẻ đang hiển thị không bị thay đổi.";showMessage("manageFeedback","Đã xóa dữ liệu lưu","Bộ thẻ đang dùng vẫn còn trong phiên hiện tại; tải lại trang để nạp bộ thẻ mẫu.","good");}catch(e){storageAvailable=false;showMessage("manageFeedback","Không xóa được dữ liệu","Trình duyệt đang chặn quyền truy cập bộ nhớ. Bạn có thể xóa dữ liệu trang trong cài đặt trình duyệt.","warn");}});
+initStorage();renderCard();
+</script>
+</body></html>
